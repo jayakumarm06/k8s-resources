@@ -11,14 +11,12 @@ spec:
   selector:
     matchLabels:
       tier: frontend
-      app: guestbook
   # pod definition
   template:
     metadata:
       labels:
         tier: frontend
-        app: guestbook
     spec:
       containers:
-        - name: nginx
-          image: nginx:1.26
+        - name: php-redis
+          image: us-docker.pkg.dev/google-samples/containers/gke/gb-frontend:v5
