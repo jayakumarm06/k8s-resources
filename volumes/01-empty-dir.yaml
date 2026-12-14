@@ -16,7 +16,7 @@ spec:
       image: almalinux:9
       command: ["sleep", "10000"]
       volumeMounts:
-        - mountPath: /mnt/nginx-log
+        - mountPath: /mnt/nginx-logs
           name: nginx-logs
   volumes:
     - name: nginx-logs
