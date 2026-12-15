@@ -11,6 +11,10 @@ spec:
       volumeMounts:
         - name: mongodb-data
           mountPath: /data
+          #use nodeselectot in ebs static provisioning
+      nodeSelector:
+        topology.kubernetes.io/zone: us-east-1f
+
   volumes:
     - name: mongodb-data
       persistentVolumeClaim:
