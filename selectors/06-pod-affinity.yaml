@@ -8,10 +8,11 @@ metadata:
 
 spec:
   containers:
-    - image: nginx:1.26
-      name: nginx
+    - name: nginx
+      image: nginx:1.26
       ports:
         - containerPort: 80
+
 ---
 apiVersion: v1
 kind: Pod
@@ -27,12 +28,13 @@ spec:
       requiredDuringSchedulingIgnoredDuringExecution:
         - labelSelector:
             matchExpressions:
-              - key: tier
+              - key: app
                 operator: In
                 values:
-                  - db
+                  - store
+          topologyKey: "kubernetes.io/hostname"
   containers:
-    - image: nginx:1.26
-      name: nginx
+    - name: nginx
+      image: nginx:1.26
       ports:
         - containerPort: 80
