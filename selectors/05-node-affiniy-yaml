@@ -13,7 +13,17 @@ spec:
                 operator: In
                 values:
                   - roboshop
-                  - flipkart
+        - weight: 10
+          preference:
+            matchExpressions:
+              - key: project
+                operator: In
+                values:
+                  - roboshop
+              - key: gpu
+                operator: In
+                values:
+                  - "true"
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
           - matchExpressions:
@@ -21,8 +31,8 @@ spec:
               - key: region
                 operator: In
                 values:
-                  - 1c #sno node
-                  - 1d #no node
+                  - 1a #sno node
+                  - 1b #no node
 
   containers:
     - name: nginx
