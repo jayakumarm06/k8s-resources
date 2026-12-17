@@ -12,8 +12,8 @@ spec:
               - key: region
                 operator: In
                 values:
-                  - 1c #no node
-                  - 1d #no node
+                  - 1e #no node
+                  - 1f #no node
   containers:
     - name: nginx
       image: nginx:1.26
