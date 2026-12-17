@@ -10,6 +10,6 @@ spec:
         - containerPort: 80
   tolerations:
     - key: "gpu"
-      operator: "Equals"
+      operator: "Equal"
       value: "true"
-      effect: "Noexecute"
+      effect: "NoExecute"
