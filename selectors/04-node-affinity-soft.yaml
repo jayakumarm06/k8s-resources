@@ -5,15 +5,15 @@ metadata:
 spec:
   affinity:
     nodeAffinity:
-      preferredDuringSchedulingIgnoredDuringExecution:
-        - weight: 1
-          preference:
-            matchExpressions:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              # - key: kubernetes.io/hostname
               - key: region
                 operator: In
                 values:
-                  - 1e #no node
-                  - 1f #no node
+                  - 1c #sno node
+                  - 1d #no node
   containers:
     - name: nginx
       image: nginx:1.26
