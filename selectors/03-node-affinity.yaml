@@ -12,7 +12,7 @@ spec:
               - key: region
                 operator: In
                 values:
-                  - 1a #schedule any of the availabilty zone
+                  - 1d #schedule any of the availabilty zone
                   - 1c #schedule any of the availabilty zone
   containers:
     - name: nginx
