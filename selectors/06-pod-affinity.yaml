@@ -32,7 +32,8 @@ spec:
                 operator: In
                 values:
                   - db
-          topologyKey: "kubernetes.io/hostname"
+          # topologyKey: "kubernetes.io/hostname"
+
   containers:
     - name: nginx
       image: nginx:1.26
