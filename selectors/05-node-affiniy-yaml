@@ -13,17 +13,21 @@ spec:
                 operator: In
                 values:
                   - roboshop
+              - key: region
+                operator: In
+                values:
+                  - 1a
         - weight: 10
           preference:
             matchExpressions:
+              # - key: project
+              #   operator: In
+              #   values:
+              #     - roboshop
               - key: project
                 operator: In
                 values:
-                  - roboshop
-              - key: gpu
-                operator: In
-                values:
-                  - "true"
+                  - amazon
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
           - matchExpressions:
