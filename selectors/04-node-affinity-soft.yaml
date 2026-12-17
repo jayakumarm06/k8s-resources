@@ -3,17 +3,29 @@ kind: Pod
 metadata:
   name: node-affinity-soft
 spec:
+  # affinity:
+  #   nodeAffinity:
+  #     requiredDuringSchedulingIgnoredDuringExecution:
+  #       nodeSelectorTerms:
+  #         - matchExpressions:
+  #             # - key: kubernetes.io/hostname
+  #             - key: region
+  #               operator: In
+  #               values:
+  #                 - 1c #sno node
+  #                 - 1d #no node
+
   affinity:
     nodeAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        nodeSelectorTerms:
-          - matchExpressions:
-              # - key: kubernetes.io/hostname
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 1
+          preference:
+            matchExpressions:
               - key: region
                 operator: In
                 values:
-                  - 1c #sno node
-                  - 1d #no node
+                  - 1c
+                  - 1d
   containers:
     - name: nginx
       image: nginx:1.26
