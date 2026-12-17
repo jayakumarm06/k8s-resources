@@ -38,3 +38,29 @@ spec:
       image: nginx:1.26
       ports:
         - containerPort: 80
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-affinity-03
+  labels:
+    project: roboshop
+    tier: frontend
+
+spec:
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+              - key: tier
+                operator: In
+                values:
+                  - db
+          topologyKey: "kubernetes.io/hostname"
+  containers:
+    - name: nginx
+      image: nginx:1.26
+      ports:
+        - containerPort: 80
