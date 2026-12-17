@@ -6,7 +6,7 @@ metadata:
     project: roboshop
     tier: db
 
-  # spec:
+  spec:
   #   affinity:
   #     podAntiAffinity:
   #       requiredDuringSchedulingIgnoredDuringExecution:
