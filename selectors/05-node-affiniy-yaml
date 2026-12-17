@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: node-affinity-soft
+spec:
+  affinity:
+    nodeAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 1
+          preference:
+            matchExpressions:
+              - key: project
+                operator: In
+                values:
+                  - roboshop
+                  - flipkart
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              # - key: kubernetes.io/hostname
+              - key: region
+                operator: In
+                values:
+                  - 1c #sno node
+                  - 1d #no node
+
+  containers:
+    - name: nginx
+      image: nginx:1.26
+      ports:
+        - containerPort: 80
+
+  # topology.kubernetes.io/zone: us-east-1f
