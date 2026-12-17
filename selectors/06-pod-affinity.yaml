@@ -28,10 +28,10 @@ spec:
       requiredDuringSchedulingIgnoredDuringExecution:
         - labelSelector:
             matchExpressions:
-              - key: app
+              - key: tier
                 operator: In
                 values:
-                  - store
+                  - db
           topologyKey: "kubernetes.io/hostname"
   containers:
     - name: nginx
